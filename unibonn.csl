@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" demote-non-dropping-particle="never" default-locale="de-DE">
+  <info>
+    <title>Uni Bonn Dissertation Style (Deutsch, alphabetisch)</title>
+    <id>http://www.zotero.org/styles/unibonn-dissertation</id>
+    <link href="http://www.zotero.org/styles/unibonn-dissertation" rel="self"/>
+    <author>
+      <name>Custom erstellt für Uni Bonn Vorgaben</name>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="medicine"/>
+    <summary>Zitierstil nach den Vorgaben der Uni Bonn für Dissertationen, alphabetisches Literaturverzeichnis, deutschsprachige In-Text-Zitation.</summary>
+    <updated>2025-09-26T00:00:00+00:00</updated>
+  </info>
+
+  <!-- Sortierung: Alphabetisch nach Autor, dann Jahr -->
+  <bibliography et-al-min="11" et-al-use-first="3" et-al-use-last="true" sort-separator=" ">
+    <sort>
+      <key variable="author"/>
+      <key variable="issued"/>
+    </sort>
+    <layout suffix="">
+      <!-- Autorenliste -->
+      <group delimiter=", ">
+        <names variable="author" suffix=".">
+          <name initialize-with="" delimiter=", " and="text"/>
+          <et-al term="et-al"/>
+        </names>
+        <!-- Titel -->
+        <text variable="title" suffix="."/>
+      </group>
+
+      <!-- Zeitschriftenartikel -->
+      <choose>
+        <if type="article-journal">
+          <group delimiter=" ">
+            <text variable="container-title" form="short" strip-periods="true"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text value=";"/>
+            <text variable="volume"/>
+            <text value=":"/>
+            <text variable="page"/>
+          </group>
+        </if>
+
+        <!-- Buchkapitel -->
+        <else-if type="chapter">
+          <group delimiter=" ">
+            <text value="In:"/>
+            <names variable="editor">
+              <name initialize-with="" delimiter=", " and="text"/>
+              <label form="short" prefix=", "/>
+            </names>
+            <text variable="container-title" suffix="."/>
+            <text variable="publisher-place"/>
+            <text value=":"/>
+            <text variable="publisher"/>
+            <text value=", "/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text value=":"/>
+            <text variable="page"/>
+          </group>
+        </else-if>
+
+        <!-- Ganzes Buch -->
+        <else-if type="book">
+          <group delimiter=" ">
+            <text variable="publisher-place"/>
+            <text value=":"/>
+            <text variable="publisher"/>
+            <text value=", "/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </group>
+        </else-if>
+
+        <!-- Dissertation -->
+        <else-if type="thesis">
+          <group delimiter=" ">
+            <text variable="genre"/>
+            <text variable="publisher"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </group>
+        </else-if>
+
+        <!-- Webseiten -->
+        <else-if type="webpage">
+          <group delimiter=", ">
+            <names variable="author"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text variable="title"/>
+            <text variable="URL"/>
+            <text variable="accessed" prefix="(Zugriffsdatum: " suffix=")"/>
+          </group>
+        </else-if>
+      </choose>
+    </layout>
+  </bibliography>
+
+  <!-- In-Text-Zitation: Autor (Jahr), deutsch -->
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-names="true" disambiguate-add-givenname="false" collapse="year-suffix">
+    <sort>
+      <key variable="author"/>
+      <key variable="issued"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=" ">
+        <names variable="author">
+          <name form="long" and="text" delimiter=", "/>
+          <et-al term="et-al"/>
+        </names>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </group>
+    </layout>
+  </citation>
+</style>  
